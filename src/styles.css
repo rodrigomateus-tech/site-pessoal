@@ -155,23 +155,3 @@ html { scroll-behavior: smooth; }
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
 @utility animate-bob { animation: bob 3.5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-marquee, .animate-bob { animation: none; } }
-
-@keyframes marquee-ltr {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee-ltr {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 25s linear infinite;
-}
-
-/* Pausa suavemente quando o visitante passa o mouse por cima (opcional) */
-.animate-marquee-ltr:hover {
-  animation-play-state: paused;
-}

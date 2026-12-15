@@ -154,7 +154,7 @@ function Index() {
         </section>
 
         <div className="overflow-hidden border-y-2 border-edge bg-secondary py-3 text-secondary-foreground">
-          <div className="flex w-max animate-marquee-ltr gap-10 font-display text-lg font-bold whitespace-nowrap">
+          <div className="flex w-max animate-marquee gap-10 font-display text-lg font-bold whitespace-nowrap">
             {[0, 1].map((k) => ["Automação", "IA aplicada", "Desenvolvimento", "LGPD", "Manutenção de PC", "Alexa & Google", "n8n", "Supabase"].map((t) => (
               <span key={k + t} className="flex items-center gap-10">{t}<Plus className="size-4 text-primary" /></span>
             )))}

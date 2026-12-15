@@ -153,8 +153,8 @@ function Index() {
           </div>
         </section>
 
-        <div className="border-y-2 border-edge bg-secondary px-5 py-3 text-secondary-foreground">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-x-auto font-display text-base font-bold whitespace-nowrap lg:text-lg">
+       <div className="border-y-2 border-edge bg-secondary px-6 py-3 text-secondary-foreground md:px-10">
+          <div className="flex w-full items-center justify-between gap-6 overflow-x-auto font-display text-lg font-bold whitespace-nowrap">
             {["Automação", "IA aplicada", "Desenvolvimento", "LGPD", "Manutenção de PC", "Alexa & Google", "n8n", "Supabase"].map((t, i, arr) => (
               <span key={t} className="contents">
                 <span>{t}</span>

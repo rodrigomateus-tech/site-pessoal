@@ -1,6 +1,6 @@
 # RM Tech Solutions - Site Institucional
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/56d4ddb8-3e6b-4ed3-a6d4-6e7e046be582/deploy-status?branch=main)](https://app.netlify.com/projects/rmtechsolutionss/deploys)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/56d4ddb8-3e6b-4ed3-a6d4-6e7e046be582/deploy-status?branch=main)](https://rmtechsolutionss.netlify.app/)
 
 Aplicação web institucional da **RM Tech Solutions**, desenvolvida com foco em performance, identidade visual autoral (paleta Ébano & Ouro inspirada em geometria Kente) e experiência interativa com o assistente virtual **R-TECH**.
 

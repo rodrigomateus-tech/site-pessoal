@@ -27,7 +27,7 @@ Aplicação web institucional da **RM Tech Solutions**, desenvolvida com foco em
 
 1. Clone este repositório:
    ```bash
-   git clone [https://github.com/rodrigomateus-tech/site-pessoal.git](https://github.com/rodrigomateus-tech/site-pessoal.git)
+   git clone https://github.com/rodrigomateus-tech/site-pessoal.git
    ```
 2. Acesse a pasta do projeto e instale as dependências:
    ```bash

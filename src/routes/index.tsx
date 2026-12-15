@@ -4,14 +4,14 @@ import {
   ArrowRight, ArrowUpRight, Bot, Code2, Cpu, Home, Laptop, Menu, Plus, ShieldCheck, X,
 } from "lucide-react";
 
-import hero from "@/assets/hero.jpg.asset.json";
-import rodrigo from "@/assets/rodrigo-mateus.jpg.asset.json";
 
 const WA = "https://wa.me/5521969376246";
 const wa = (msg: string) => `${WA}?text=${encodeURIComponent(msg)}`;
 const IG = "https://www.instagram.com/rmtechsolutionss/";
 const LOGO = "/images/logo-rm.png";
 const MASCOT = "/images/r-tech.gif";
+const HERO_IMG = "/images/hero.jpg";
+const RODRIGO_IMG = "/images/rodrigo-mateus.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -146,7 +146,7 @@ function Index() {
                   <span className="size-2.5 rounded-full bg-primary" /><span className="size-2.5 rounded-full bg-primary-glow" /><span className="size-2.5 rounded-full bg-accent" />
                   <span className="ml-3 font-mono text-xs text-muted-foreground">casa-inteligente.live</span>
                 </div>
-                <img src={hero.url} alt="Sala com automação residencial controlada pelo celular" width={600} height={600} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
+                <img src={HERO_IMG} alt="Sala com automação residencial controlada pelo celular" width={600} height={600} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
               </div>
               <div className="absolute -bottom-6 -left-3 rotate-[-3deg] rounded-md border-2 border-edge bg-accent px-4 py-2 font-mono text-xs text-accent-foreground sm:-left-6">luzes.sala → ON</div>
             </div>
@@ -223,7 +223,7 @@ function Index() {
           </p>
           <div className="mx-auto max-w-3xl">
             <article className="rounded-xl border-2 border-edge bg-card p-7 shadow-hard-lg sm:p-8">
-              <Person img={rodrigo.url} name="Rodrigo Mateus" role="Fundador & Eng. de Tecnologia" />
+              <Person img={RODRIGO_IMG} name="Rodrigo Mateus" role="Fundador & Eng. de Tecnologia" />
               <p className="mt-6 text-muted-foreground">
                 Estudante de Sistemas de Informação (UVA). Atuou como Assistente de Tecnologia e Processos em um escritório de contabilidade, liderando a reestruturação da infraestrutura a custo zero. Além disso, tem participação ativa em eventos de tecnologia e atua como voluntário em diversos projetos de educação, inovação e tecnologia. Atualmente é estagiário do ME (Mercado Eletrônico) como IA Intern.
               </p>

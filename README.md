@@ -1,4 +1,4 @@
-# RM Tech Solutions — Site Institucional
+# RM Tech Solutions - Site Institucional
 
 Aplicação web institucional da **RM Tech Solutions**, desenvolvida com foco em performance, identidade visual autoral (paleta Ébano & Ouro inspirada em geometria Kente) e experiência interativa com o assistente virtual **R-TECH**.
 

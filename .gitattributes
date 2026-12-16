@@ -1,3 +1,4 @@
+* text=auto eol=lf
 *.tsx linguist-language=TypeScript
 *.ts linguist-language=TypeScript
 *.css linguist-language=CSS

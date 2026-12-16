@@ -1,0 +1,22 @@
+{
+  "name": "RM Tech Solutions",
+  "short_name": "RM TECH",
+  "description": "Automação residencial, consultoria em IA, cibersegurança (LGPD), manutenção de PC e suporte em desenvolvimento de sistemas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1C120C",
+  "theme_color": "#1C120C",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

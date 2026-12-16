@@ -10,33 +10,68 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomacaoResidencialRouteImport } from './routes/automacao-residencial'
+import { Route as ConsultoriaIaRouteImport } from './routes/consultoria-ia'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomacaoResidencialRoute = AutomacaoResidencialRouteImport.update({
+  id: '/automacao-residencial',
+  path: '/automacao-residencial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultoriaIaRoute = ConsultoriaIaRouteImport.update({
+  id: '/consultoria-ia',
+  path: '/consultoria-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automacao-residencial': typeof AutomacaoResidencialRoute
+  '/consultoria-ia': typeof ConsultoriaIaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automacao-residencial': typeof AutomacaoResidencialRoute
+  '/consultoria-ia': typeof ConsultoriaIaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automacao-residencial': typeof AutomacaoResidencialRoute
+  '/consultoria-ia': typeof ConsultoriaIaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/automacao-residencial' | '/consultoria-ia' | '/privacidade'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/automacao-residencial' | '/consultoria-ia' | '/privacidade'
+  id:
+    | '__root__'
+    | '/'
+    | '/automacao-residencial'
+    | '/consultoria-ia'
+    | '/privacidade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomacaoResidencialRoute: typeof AutomacaoResidencialRoute
+  ConsultoriaIaRoute: typeof ConsultoriaIaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +83,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automacao-residencial': {
+      id: '/automacao-residencial'
+      path: '/automacao-residencial'
+      fullPath: '/automacao-residencial'
+      preLoaderRoute: typeof AutomacaoResidencialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultoria-ia': {
+      id: '/consultoria-ia'
+      path: '/consultoria-ia'
+      fullPath: '/consultoria-ia'
+      preLoaderRoute: typeof ConsultoriaIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomacaoResidencialRoute: AutomacaoResidencialRoute,
+  ConsultoriaIaRoute: ConsultoriaIaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

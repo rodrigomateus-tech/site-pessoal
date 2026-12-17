@@ -12,13 +12,13 @@ const DEMO_SECTION_WA_URL = buildWhatsAppUrl(
 const DEMO_BENEFITS = [
   {
     icon: Sparkles,
-    title: "1 toque ou comando de voz",
-    description: "Luz, ar-condicionado, persiana e alarme mudam juntos em segundos.",
+    title: "Um toque ou comando de voz",
+    description: "Luz, TV, ar-condicionado, persiana e alarme mudam juntos em segundos.",
   },
   {
     icon: Home,
     title: "Sem obra nem quebra-quebra",
-    description: "Instalação limpa e reversível — ideal também para imóveis alugados.",
+    description: "Instalação limpa e reversível, ideal também para imóveis alugados.",
   },
   {
     icon: Smartphone,
@@ -31,17 +31,17 @@ export function SmartHomeDemoSection() {
   return (
     <section id="demonstracao" className="scroll-mt-20 px-5 py-16 md:py-24">
       <Reveal className="mx-auto max-w-6xl">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.2fr] lg:gap-12">
           <div>
             <p className="font-mono text-xs tracking-widest text-primary uppercase">
-              // Demonstração prática · Sem complicação
+              // Demonstração ao vivo · Sem complicação
             </p>
             <h2 className="mt-3 font-display text-4xl leading-none font-extrabold tracking-tight md:text-5xl">
-              Veja na prática como é simples controlar sua casa
+              Veja na prática como sua casa obedece você
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Automação residencial não precisa ser complexa nem cara. Teste o exemplo ao lado e
-              veja como uma única rotina ajusta o ambiente inteiro para você.
+              Você não precisa entender de tecnologia nem fazer obra. Clique nos botões ao lado e
+              veja a sala inteira mudar diante dos seus olhos.
             </p>
 
             <ul className="mt-6 space-y-4">

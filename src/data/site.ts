@@ -35,7 +35,7 @@ export const NAV_ITEMS = [
   { label: "Dúvidas", href: "#faq" },
 ] as const;
 
-export const HERO_WORDS = ["negócio.", "código.", "projeto.", "sistema."] as const;
+export const HERO_WORDS = ["dia a dia.", "conforto.", "negócio.", "projeto."] as const;
 
 export const SERVICES_STRIP = [
   "Automação",

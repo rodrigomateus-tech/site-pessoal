@@ -80,7 +80,7 @@ describe("RM Tech Solutions interactive components", () => {
     renderWithRouter(<SmartHomeDemoSection />);
     expect(
       await screen.findByRole("heading", {
-        name: /Veja na prática como é simples controlar sua casa/i,
+        name: /Veja na prática como sua casa obedece você/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Saiba mais sobre automação/i })).toBeInTheDocument();

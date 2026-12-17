@@ -11,6 +11,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { RTechWidget } from "@/components/RTechWidget";
 import { ServicesSection } from "@/components/ServicesSection";
+import { SmartHomeDemoSection } from "@/components/SmartHomeDemoSection";
 import { TeamSection } from "@/components/TeamSection";
 import { FAQ_ITEMS, GOOGLE_REVIEWS, SERVICES, SITE } from "@/data/site";
 
@@ -115,6 +116,7 @@ export function IndexPage() {
         <HeroSection />
         <ProcessSection />
         <ServicesSection />
+        <SmartHomeDemoSection />
         <ProjectsSection />
         <ReviewsSection />
         <PlansSection />

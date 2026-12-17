@@ -1,12 +1,32 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, Bot, Code2, Home, Plus, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { SmartHomeDemo } from "@/components/SmartHomeDemo";
-import { buildWhatsAppUrl, HERO_WORDS, SERVICES_STRIP } from "@/data/site";
+import { buildWhatsAppUrl, GOOGLE_REVIEWS, HERO_WORDS, SERVICES_STRIP } from "@/data/site";
 
 const HERO_WA_URL = buildWhatsAppUrl(
   "Olá! Gostaria de fazer um diagnóstico gratuito com a RM Tech Solutions.",
 );
+
+const HERO_PILLARS = [
+  {
+    icon: Home,
+    title: "Automação Residencial",
+    description: "Alexa, Google Home, iluminação e rotinas sem quebra-quebra.",
+    href: "#demonstracao",
+  },
+  {
+    icon: Bot,
+    title: "IA Aplicada & Fluxos",
+    description: "Consultoria prática, agentes, RAG e automações com n8n.",
+    href: "#servicos",
+  },
+  {
+    icon: Code2,
+    title: "Sistemas, LGPD & TI",
+    description: "Apoio em desenvolvimento, segurança digital e manutenção de PC.",
+    href: "#servicos",
+  },
+] as const;
 
 export function HeroSection() {
   const [wordIndex, setWordIndex] = useState(0);
@@ -28,7 +48,7 @@ export function HeroSection() {
     <>
       <section className="relative pt-28 pb-16 md:pt-36">
         <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
               // Rio de Janeiro · Remoto Brasil
@@ -64,7 +84,57 @@ export function HeroSection() {
             </div>
           </div>
 
-          <SmartHomeDemo />
+          <aside
+            aria-label="Resumo das soluções RM Tech"
+            className="rounded-xl border-2 border-edge bg-card p-6 shadow-hard-lg"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+              <p className="font-mono text-xs tracking-wider text-primary uppercase">
+                Frentes de atuação
+              </p>
+              <a
+                href="#avaliacoes"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 bg-primary/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-primary transition-opacity hover:opacity-85"
+              >
+                <Star className="size-3 fill-primary" aria-hidden="true" />
+                5.0 no Google ({GOOGLE_REVIEWS.length})
+              </a>
+            </div>
+
+            <ul className="mt-4 space-y-3">
+              {HERO_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <li key={pillar.title}>
+                    <a
+                      href={pillar.href}
+                      className="group flex items-start gap-3.5 rounded-lg border-2 border-edge bg-background/60 p-3.5 transition-colors hover:border-primary"
+                    >
+                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-md border border-edge bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-bold text-foreground transition-colors group-hover:text-primary">
+                          {pillar.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <a
+              href="#demonstracao"
+              className="mt-4 flex w-full items-center justify-between gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <span>Testar demonstração prática de Casa Inteligente</span>
+              <ArrowDown className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            </a>
+          </aside>
         </div>
       </section>
 

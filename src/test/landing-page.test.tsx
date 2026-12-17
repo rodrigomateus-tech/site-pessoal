@@ -11,12 +11,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { ContactSection } from "@/components/ContactSection";
 import { Header } from "@/components/Header";
+import { HeroSection } from "@/components/HeroSection";
 import { PlansSection } from "@/components/PlansSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { RTechWidget } from "@/components/RTechWidget";
 import { ServicesSection } from "@/components/ServicesSection";
 import { SmartHomeDemo } from "@/components/SmartHomeDemo";
+import { SmartHomeDemoSection } from "@/components/SmartHomeDemoSection";
 import { TeamSection } from "@/components/TeamSection";
 
 function renderWithRouter(ui: ReactNode) {
@@ -45,24 +47,43 @@ function renderWithRouter(ui: ReactNode) {
 }
 
 describe("RM Tech Solutions interactive components", () => {
-  it("controls smart home voice commands, switches, and temperature in Hero demo", () => {
+  it("controls smart home routines, switches, temperature, and post-interaction CTA", () => {
     render(<SmartHomeDemo />);
 
-    expect(screen.getByText("alexa.cheguei → OK")).toBeInTheDocument();
-    expect(screen.getByText(/Teste agora:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Demonstração prática · Casa Inteligente/i)).toBeInTheDocument();
+    expect(screen.getByText(/Teste em 1 clique:/i)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Quero na minha casa/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Alexa, modo filme/i }));
-    expect(screen.getByText("alexa.filme → MEIA-LUZ")).toBeInTheDocument();
-    expect(screen.getByText(/Sala atualizada:/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Modo Cinema/i }));
+    expect(screen.getByText(/Modo Cinema ativado:/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Quero na minha casa/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Aumentar temperatura/i }));
-    expect(screen.getByText("ar.sala → 21°C")).toBeInTheDocument();
+    expect(screen.getByText(/Ar-condicionado ajustado para 21°C\./i)).toBeInTheDocument();
 
     const alarmSwitch = screen.getByRole("switch", { name: /Alarme/i });
     expect(alarmSwitch).toHaveAttribute("aria-checked", "false");
     fireEvent.click(alarmSwitch);
     expect(alarmSwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("alarme.casa → ARMADO")).toBeInTheDocument();
+    expect(screen.getByText(/Alarme residencial armado\./i)).toBeInTheDocument();
+  });
+
+  it("renders dedicated home demo section and keeps Hero clean with shortcut to demo", async () => {
+    render(<HeroSection />);
+    expect(
+      screen.getByRole("link", { name: /Testar demonstração prática de Casa Inteligente/i }),
+    ).toHaveAttribute("href", "#demonstracao");
+    expect(
+      screen.queryByRole("region", { name: /Demonstração prática de automação residencial/i }),
+    ).not.toBeInTheDocument();
+
+    renderWithRouter(<SmartHomeDemoSection />);
+    expect(
+      await screen.findByRole("heading", {
+        name: /Veja na prática como é simples controlar sua casa/i,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Saiba mais sobre automação/i })).toBeInTheDocument();
   });
 
   it("switches services via click and keyboard navigation with proper ARIA linkage", async () => {

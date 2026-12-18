@@ -46,7 +46,8 @@ function ServiceDetailsContent({ service }: { service: ServiceItem }) {
             to={service.pagePath}
             className="inline-flex items-center gap-1.5 rounded-md border-2 border-edge bg-background px-3.5 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
           >
-            Ver página completa <ArrowRight className="size-3.5" aria-hidden="true" />
+            {service.pageLabel ?? "Mais informações"}{" "}
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         )}
       </div>

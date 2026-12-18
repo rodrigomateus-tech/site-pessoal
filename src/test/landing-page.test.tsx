@@ -68,11 +68,27 @@ describe("RM Tech Solutions interactive components", () => {
     expect(screen.getByText(/Alarme residencial armado\./i)).toBeInTheDocument();
   });
 
-  it("renders dedicated home demo section and keeps Hero clean with shortcut to demo", async () => {
-    render(<HeroSection />);
+  it("focuses the Hero on consulting and renders dedicated home demo section", async () => {
+    renderWithRouter(<HeroSection />);
+
     expect(
-      screen.getByRole("link", { name: /Testar demonstração prática de Casa Inteligente/i }),
-    ).toHaveAttribute("href", "#demonstracao");
+      await screen.findByRole("heading", { name: /Consultoria em tecnologia para o seu/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("complementary", { name: /Resumo da consultoria/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Mais sobre consultoria/i })).toHaveAttribute(
+      "href",
+      "/consultoria-ia",
+    );
+    expect(screen.getByRole("link", { name: /Simulador de automação/i })).toHaveAttribute(
+      "href",
+      "/automacao-residencial",
+    );
+    expect(screen.getByRole("link", { name: /Ver demonstração ao vivo/i })).toHaveAttribute(
+      "href",
+      "#demonstracao",
+    );
     expect(
       screen.queryByRole("region", { name: /Demonstração prática de automação residencial/i }),
     ).not.toBeInTheDocument();
@@ -89,15 +105,15 @@ describe("RM Tech Solutions interactive components", () => {
   it("switches services via click and keyboard navigation with proper ARIA linkage", async () => {
     renderWithRouter(<ServicesSection />);
 
-    const firstTab = await screen.findByRole("tab", { name: /Automação Residencial/i });
-    const secondTab = screen.getByRole("tab", { name: /Consultoria em IA/i });
+    const firstTab = await screen.findByRole("tab", { name: /Consultoria em IA/i });
+    const secondTab = screen.getByRole("tab", { name: /Automação Residencial/i });
 
     expect(firstTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("Alexa e Google Home");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("IAs generativas");
 
     fireEvent.keyDown(firstTab, { key: "ArrowDown" });
     expect(secondTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("IAs generativas");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Alexa e Google Home");
   });
 
   it("renders practical project cases without sales CTA buttons on cards", () => {
@@ -126,11 +142,17 @@ describe("RM Tech Solutions interactive components", () => {
     );
   });
 
-  it("keeps plan WhatsApp messages consistent and restricts continuous support copy to residencias", () => {
+  it("keeps plan WhatsApp messages consistent, highlights Consultoria e IA, and restricts continuous support copy to residencias", () => {
     render(<PlansSection />);
 
     const formatacaoLink = screen.getByRole("link", { name: /Solicitar Formatação Base/i });
     expect(formatacaoLink.getAttribute("href")).toContain(encodeURIComponent("Formatação Base"));
+
+    const consultingCard = screen
+      .getByRole("heading", { name: /Consultoria e IA/i })
+      .closest("article");
+    expect(consultingCard).toHaveTextContent(/mais procurado/i);
+
     expect(
       screen.getByText(/Também oferecemos pacotes de Suporte Contínuo para residências\./i),
     ).toBeInTheDocument();

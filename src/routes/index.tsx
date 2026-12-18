@@ -15,9 +15,9 @@ import { SmartHomeDemoSection } from "@/components/SmartHomeDemoSection";
 import { TeamSection } from "@/components/TeamSection";
 import { FAQ_ITEMS, GOOGLE_REVIEWS, SERVICES, SITE } from "@/data/site";
 
-const PAGE_TITLE = "RM Tech Solutions | Automação, IA e Desenvolvimento no RJ";
+const PAGE_TITLE = "RM Tech Solutions | Consultoria em Tecnologia, IA e Automação no RJ";
 const PAGE_DESCRIPTION =
-  "Automação residencial, consultoria em IA, cibersegurança (LGPD), manutenção de PC e suporte em desenvolvimento de sistemas. Rio de Janeiro e remoto em todo o Brasil.";
+  "Consultoria em IA aplicada, suporte em desenvolvimento de sistemas, automação residencial, cibersegurança (LGPD) e manutenção de PC. Rio de Janeiro e remoto em todo o Brasil.";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",

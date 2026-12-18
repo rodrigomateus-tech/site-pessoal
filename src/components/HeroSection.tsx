@@ -1,45 +1,28 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  Home,
-  Laptop,
-  Lightbulb,
-  Mic,
-  Plus,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, Bot, Code2, Home, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { buildWhatsAppUrl, GOOGLE_REVIEWS, HERO_WORDS, SERVICES_STRIP } from "@/data/site";
+import { buildWhatsAppUrl, HERO_WORDS, SERVICES_STRIP } from "@/data/site";
 
 const HERO_WA_URL = buildWhatsAppUrl(
-  "Olá! Gostaria de fazer um diagnóstico gratuito com a RM Tech Solutions.",
+  "Olá! Gostaria de fazer um diagnóstico gratuito de consultoria com a RM Tech Solutions.",
 );
 
-const HERO_PILLARS = [
-  {
-    icon: Home,
-    badge: "Luz · Ar · TV · Voz",
-    title: "Casa Inteligente sem obra",
-    description: "Controle sua casa pela voz ou celular, do jeito mais simples para toda a família.",
-    href: "#demonstracao",
-  },
+const CONSULTING_PILLARS = [
   {
     icon: Bot,
-    badge: "Trabalho · Estudos",
-    title: "Inteligência Artificial na prática",
-    description: "Mostramos passo a passo como usar IA para economizar tempo nas suas tarefas.",
-    href: "#servicos",
+    title: "IA Aplicada & Processos",
+    summary: "Fluxos práticos com IA, automações e curadoria de ferramentas.",
   },
   {
-    icon: Laptop,
-    badge: "PC · Sites · Segurança",
-    title: "Computador e sistemas sem dor de cabeça",
-    description: "Deixamos seu computador rápido, seus dados protegidos e seu projeto funcionando.",
-    href: "#servicos",
+    icon: Code2,
+    title: "Desenvolvimento & Dados",
+    summary: "Apoio técnico em arquitetura, integrações e sistemas sob medida.",
+  },
+  {
+    icon: Home,
+    title: "Automação Residencial",
+    summary: "Projetos sem quebra-quebra integrados a Alexa e Google Home.",
   },
 ] as const;
 
@@ -63,13 +46,13 @@ export function HeroSection() {
     <>
       <section className="relative pt-28 pb-16 md:pt-36">
         <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.15fr_0.95fr]">
           <div>
             <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-              // Rio de Janeiro · Presencial e Remoto
+              // Consultoria em Tecnologia · RJ e Remoto Brasil
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[0.98] font-extrabold tracking-tight sm:text-6xl md:text-7xl">
-              Tecnologia que trabalha pelo seu{" "}
+              Consultoria em tecnologia para o seu{" "}
               <span
                 key={wordIndex}
                 className="inline-block min-w-[7ch] animate-in text-primary duration-500 fade-in slide-in-from-bottom-2"
@@ -78,8 +61,8 @@ export function HeroSection() {
               </span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Casa inteligente, inteligência artificial e suporte em tecnologia, tudo explicado em
-              linguagem simples e com acompanhamento depois da entrega.
+              Diagnóstico prático e soluções em IA aplicada, desenvolvimento e automação, com cada
+              etapa explicada com clareza e acompanhamento após a entrega.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -100,94 +83,76 @@ export function HeroSection() {
           </div>
 
           <aside
-            aria-label="Resumo visual das soluções RM Tech"
-            className="rounded-xl border-2 border-edge bg-card p-5 shadow-hard-lg sm:p-6"
+            aria-label="Resumo da consultoria em tecnologia"
+            className="relative overflow-hidden rounded-xl border-2 border-edge bg-card shadow-hard-lg"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-              <p className="font-display text-sm font-bold text-foreground">
-                Na prática, o que muda para você
-              </p>
-              <a
-                href="#avaliacoes"
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 bg-primary/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-primary transition-opacity hover:opacity-85"
-              >
-                <Star className="size-3 fill-primary" aria-hidden="true" />
-                5.0 no Google ({GOOGLE_REVIEWS.length})
-              </a>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-primary/15 to-transparent"
+            />
+
+            <div className="relative flex items-center justify-between gap-2 border-b-2 border-edge px-5 py-3">
+              <div className="flex items-center gap-1.5">
+                <span className="size-2.5 rounded-full bg-primary" aria-hidden="true" />
+                <span className="size-2.5 rounded-full bg-primary-glow" aria-hidden="true" />
+                <span className="size-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <span className="ml-2 font-mono text-xs text-muted-foreground">
+                  consultoria.rmtech
+                </span>
+              </div>
+
+              <span className="rounded-full border border-primary/50 bg-primary/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">
+                Atendimento direto
+              </span>
             </div>
 
-            {/* Fluxo visual ultra-simples em 3 passos */}
-            <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-primary/35 bg-background/70 p-3 text-center">
-              <div className="flex flex-col items-center gap-1.5">
-                <span className="grid size-8 place-items-center rounded-full bg-primary/15 text-primary">
-                  <Mic className="size-4" aria-hidden="true" />
-                </span>
-                <span className="text-[11px] leading-tight font-medium text-foreground">
-                  Você fala ou toca
-                </span>
+            <div className="relative space-y-5 p-6">
+              <div>
+                <p className="font-mono text-[11px] tracking-wider text-primary uppercase">
+                  Foco da consultoria
+                </p>
+                <h2 className="mt-1 font-display text-2xl leading-tight font-extrabold">
+                  Orientação prática do diagnóstico à entrega
+                </h2>
               </div>
-              <div className="flex flex-col items-center gap-1.5">
-                <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_16px_-2px_var(--color-primary)]">
-                  <Lightbulb className="size-4" aria-hidden="true" />
-                </span>
-                <span className="text-[11px] leading-tight font-medium text-foreground">
-                  Tudo funciona junto
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-1.5">
-                <span className="grid size-8 place-items-center rounded-full bg-primary/15 text-primary">
-                  <CheckCircle2 className="size-4" aria-hidden="true" />
-                </span>
-                <span className="text-[11px] leading-tight font-medium text-foreground">
-                  Sem complicação
-                </span>
-              </div>
-            </div>
 
-            <ul className="mt-4 space-y-2.5">
-              {HERO_PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <li key={pillar.title}>
-                    <a
-                      href={pillar.href}
-                      className="group flex items-start gap-3.5 rounded-lg border-2 border-edge bg-background/60 p-3.5 transition-colors hover:border-primary"
+              <ul className="space-y-3">
+                {CONSULTING_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <li
+                      key={pillar.title}
+                      className="flex items-start gap-3.5 rounded-lg border border-border bg-background/60 p-3.5"
                     >
-                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-md border border-edge bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-md border border-edge bg-primary/15 text-primary">
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <p className="font-display text-sm font-bold text-foreground transition-colors group-hover:text-primary">
-                            {pillar.title}
-                          </p>
-                          <span className="rounded bg-muted px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                            {pillar.badge}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                          {pillar.description}
+                      <div>
+                        <p className="font-display text-sm font-bold">{pillar.title}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                          {pillar.summary}
                         </p>
                       </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+                    </li>
+                  );
+                })}
+              </ul>
 
-            <a
-              href="#demonstracao"
-              className="group mt-4 flex w-full items-center justify-between gap-2 rounded-lg border-2 border-primary/60 bg-primary/15 px-4 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Sparkles
-                  className="size-4 shrink-0 text-primary transition-colors group-hover:text-primary-foreground"
-                  aria-hidden="true"
-                />
-                Testar demonstração prática de Casa Inteligente
-              </span>
-              <ArrowDown className="size-4 shrink-0" aria-hidden="true" />
-            </a>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <Link
+                  to="/consultoria-ia"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-opacity hover:opacity-85"
+                >
+                  Mais sobre consultoria <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/automacao-residencial"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-edge bg-background px-3 py-1.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  Simulador de automação <ArrowRight className="size-3" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </aside>
         </div>
       </section>
@@ -196,7 +161,7 @@ export function HeroSection() {
         aria-label="Especialidades"
         className="border-y-2 border-edge bg-secondary px-6 py-3 text-secondary-foreground md:px-10"
       >
-        <div className="flex w-full items-center justify-between gap-6 overflow-x-auto font-display text-lg font-bold whitespace-nowrap">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 overflow-x-auto font-display text-lg font-bold whitespace-nowrap">
           {SERVICES_STRIP.map((label, index, arr) => (
             <span key={label} className="contents">
               <span>{label}</span>

@@ -38,14 +38,11 @@ export const NAV_ITEMS = [
 export const HERO_WORDS = ["dia a dia.", "conforto.", "negócio.", "projeto."] as const;
 
 export const SERVICES_STRIP = [
-  "Automação",
-  "IA aplicada",
+  "Consultoria em IA",
+  "Automação Residencial",
   "Desenvolvimento",
-  "LGPD",
+  "Cibersegurança & LGPD",
   "Manutenção de PC",
-  "Alexa & Google",
-  "n8n",
-  "Supabase",
 ] as const;
 
 export const PROCESS_STEPS = [
@@ -74,22 +71,10 @@ export interface ServiceItem {
   items: readonly string[];
   whatsappMessage: string;
   pagePath?: "/automacao-residencial" | "/consultoria-ia";
+  pageLabel?: string;
 }
 
 export const SERVICES: readonly ServiceItem[] = [
-  {
-    id: "automacao-residencial",
-    icon: Home,
-    title: "Automação Residencial",
-    description: "Iluminação, segurança e climatização controladas pela voz ou pelo celular.",
-    items: [
-      "Integração com Alexa e Google Home",
-      "Rotinas e cenas automáticas personalizadas",
-      "Projetos IoT sem quebra-quebra, ideais inclusive para imóveis alugados",
-    ],
-    whatsappMessage: "Olá! Quero saber mais sobre Automação Residencial.",
-    pagePath: "/automacao-residencial",
-  },
   {
     id: "consultoria-ia",
     icon: Bot,
@@ -103,6 +88,21 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     whatsappMessage: "Olá! Quero saber mais sobre Consultoria em IA.",
     pagePath: "/consultoria-ia",
+    pageLabel: "Mais informações",
+  },
+  {
+    id: "automacao-residencial",
+    icon: Home,
+    title: "Automação Residencial",
+    description: "Iluminação, segurança e climatização controladas pela voz ou pelo celular.",
+    items: [
+      "Integração com Alexa e Google Home",
+      "Rotinas e cenas automáticas personalizadas",
+      "Projetos IoT sem quebra-quebra, ideais inclusive para imóveis alugados",
+    ],
+    whatsappMessage: "Olá! Quero saber mais sobre Automação Residencial.",
+    pagePath: "/automacao-residencial",
+    pageLabel: "Mais informações e simulador",
   },
   {
     id: "suporte-desenvolvimento",
@@ -207,6 +207,19 @@ export const PLANS: readonly PlanItem[] = [
     whatsappMessage: "Olá! Tenho interesse no plano Formatação Base.",
   },
   {
+    tag: "Empresarial & Tech",
+    title: "Consultoria e IA",
+    description: "Estratégia prática para modernizar processos e destravar projetos.",
+    items: [
+      "Mapeamento de gargalos manuais",
+      "Sugestão de IAs generativas e automações",
+      "Planejamento de infraestrutura TI ou arquitetura",
+    ],
+    cta: "Agendar reunião",
+    whatsappMessage: "Olá! Tenho interesse no plano Consultoria e IA.",
+    featured: true,
+  },
+  {
     tag: "Casa Inteligente",
     title: "Automação Start",
     description: "O primeiro passo para transformar um cômodo inteiro sem obra.",
@@ -218,19 +231,6 @@ export const PLANS: readonly PlanItem[] = [
     ],
     cta: "Quero automatizar",
     whatsappMessage: "Olá! Tenho interesse no plano Automação Start.",
-    featured: true,
-  },
-  {
-    tag: "Empresarial & Tech",
-    title: "Consultoria e IA",
-    description: "Estratégia prática para modernizar processos e destravar projetos.",
-    items: [
-      "Mapeamento de gargalos manuais",
-      "Sugestão de IAs generativas e automações",
-      "Planejamento de infraestrutura TI ou arquitetura",
-    ],
-    cta: "Agendar reunião",
-    whatsappMessage: "Olá! Tenho interesse no plano Consultoria e IA.",
   },
 ];
 
@@ -296,16 +296,16 @@ export const FAQ_ITEMS = [
 
 export const RTECH_QUICK_ACTIONS = [
   {
-    label: "Automatizar minha casa",
-    message: "Oi R-TECH! Quero fazer um diagnóstico para Automação Residencial.",
-  },
-  {
     label: "Consultoria em IA",
     message: "Oi R-TECH! Tenho interesse em Consultoria em IA.",
   },
   {
     label: "Apoio em desenvolvimento / RAG",
     message: "Oi R-TECH! Preciso de suporte em desenvolvimento de software ou IA.",
+  },
+  {
+    label: "Automatizar minha casa",
+    message: "Oi R-TECH! Quero fazer um diagnóstico para Automação Residencial.",
   },
   {
     label: "Manutenção de PC ou TI",
